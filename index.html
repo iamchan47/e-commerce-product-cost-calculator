@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makhana Business Dashboard & Cost Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">M</div>
+      <div class="brand-name">Makhana Board</div>
+    </div>
+    
+    <nav class="sidebar-menu">
+      <div class="menu-section-title">Strategic Overview</div>
+      <div class="menu-item active" data-sheet="overview">
+        <!-- LayoutDashboard Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Business Overview
+      </div>
+      <div class="menu-item" data-sheet="decision">
+        <!-- ClipboardList Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M3 20h4M3 12h18M3 4h18M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        Decision Dashboard
+      </div>
+
+      <div class="menu-section-title">Costing & Channels</div>
+      <div class="menu-item" data-sheet="suppliers">
+        <!-- Truck Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Supplier Comparison
+      </div>
+      <div class="menu-item" data-sheet="costing">
+        <!-- Package Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><polygon points="12 22.08 12 12 3 6.92 3 17.08 12 22.08"/><polygon points="12 12 21 6.92 21 17.08 12 22.08"/><polygon points="12 2 21 6.92 12 12 3 6.92 12 2"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Product Costing
+      </div>
+      <div class="menu-item" data-sheet="amazon">
+        <!-- ShoppingCart Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Amazon Profitability
+      </div>
+      <div class="menu-item" data-sheet="qcommerce">
+        <!-- Zap Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Quick Commerce
+      </div>
+      <div class="menu-item" data-sheet="retail">
+        <!-- Store Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Retail & Distribution
+      </div>
+
+      <div class="menu-section-title">Operations & Planning</div>
+      <div class="menu-item" data-sheet="inventory">
+        <!-- Inbox / Layers Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        Inventory Planner
+      </div>
+      <div class="menu-item" data-sheet="capital">
+        <!-- Landmark Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><path d="M12 2L2 7h20L12 2z"/></svg>
+        Working Capital
+      </div>
+      <div class="menu-item" data-sheet="breakeven">
+        <!-- Scale Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/><path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/><circle cx="8.5" cy="12.5" r="2.5"/></svg>
+        Break-even Analysis
+      </div>
+      <div class="menu-item" data-sheet="projections">
+        <!-- Calendar/TrendingUp Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        3-Year Projections
+      </div>
+      <div class="menu-item" data-sheet="tracker">
+        <!-- Target Icon -->
+        <svg class="menu-item-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        ₹2 Cr Goal Tracker
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Layout -->
+  <main class="main-layout">
+    
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-title-area">
+        <h1 id="header-sheet-title">Business Overview</h1>
+        <p id="header-sheet-subtitle">Strategic overview and core brand metrics</p>
+      </div>
+      <div class="header-controls">
+        <div class="global-select-wrapper">
+          <label for="global-sku-select">Active SKU Context:</label>
+          <select id="global-sku-select" class="styled-select">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+        <div class="global-select-wrapper">
+          <label for="global-supplier-select">Primary Supplier:</label>
+          <select id="global-supplier-select" class="styled-select">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+        <div class="header-badge" id="global-profitability-badge">
+          Health: Calibrating...
+        </div>
+      </div>
+    </header>
+
+    <!-- Sheet Content Container -->
+    <section class="sheet-content-container">
+
+      <!-- ============================================= -->
+      <!-- SHEET 1: BUSINESS OVERVIEW                    -->
+      <!-- ============================================= -->
+      <div class="sheet active" id="sheet-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <div class="kpi-label">Total Revenue (Annual)</div>
+            <div class="kpi-value" id="ov-revenue">₹0</div>
+            <div class="kpi-change up">Forecasted Year 1</div>
+          </div>
+          <div class="kpi-card primary">
+            <div class="kpi-label">Gross Profit (Annual)</div>
+            <div class="kpi-value" id="ov-gross-profit">₹0</div>
+            <div class="kpi-change up" id="ov-gross-margin">0.0% Margin</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">Net Profit (Annual)</div>
+            <div class="kpi-value" id="ov-net-profit">₹0</div>
+            <div class="kpi-change up" id="ov-net-margin">0.0% Margin</div>
+          </div>
+          <div class="kpi-card warning">
+            <div class="kpi-label">Working Capital Need</div>
+            <div class="kpi-value" id="ov-working-capital">₹0</div>
+            <div class="kpi-change">Required Funding</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Sales Avg</div>
+            <div class="kpi-value small-text" id="ov-monthly-sales">₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Inventory Asset Value</div>
+            <div class="kpi-value small-text" id="ov-inventory-val">₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-even Revenue</div>
+            <div class="kpi-value small-text" id="ov-break-even">₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">₹2 Cr Profit Progress</div>
+            <div class="kpi-value small-text" id="ov-goal-pct">0%</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Revenue & Net Profit Trend (Year 1 Monthly Forecast)</div>
+            <div class="chart-wrapper">
+              <canvas id="overviewTrendChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Channel Gross Profit Share</div>
+            <div class="chart-wrapper">
+              <canvas id="overviewChannelChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card" style="grid-column: span 2;">
+            <div class="chart-title">SKU Contribution to Profit Margin</div>
+            <div class="chart-wrapper">
+              <canvas id="overviewSKUChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 2: SUPPLIER COMPARISON                  -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-suppliers">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div>
+              <div class="sheet-header-title">Supplier Performance Matrix</div>
+              <div class="sheet-header-desc">Compare raw finished packed Makhana suppliers based in Bihar. Ranking updates reactively.</div>
+            </div>
+            <button class="btn btn-primary" id="btn-add-supplier">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Supplier
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="sheet-grid" id="suppliers-table">
+              <thead>
+                <tr>
+                  <th>Supplier Name</th>
+                  <th>Location</th>
+                  <th>Contact info</th>
+                  <th class="cell-center">FSSAI / GST</th>
+                  <th class="cell-right">MOQ (KG)</th>
+                  <th class="cell-right">Product Cost / KG</th>
+                  <th class="cell-right">Packaging / Pack</th>
+                  <th class="cell-right">Freight / KG</th>
+                  <th class="cell-center">Lead Time (Days)</th>
+                  <th class="cell-right">Monthly Cap (KG)</th>
+                  <th class="cell-center">Quality (1-5)</th>
+                  <th>Payment Terms</th>
+                  <th class="cell-right">Score</th>
+                  <th class="cell-center">Rank</th>
+                </tr>
+              </thead>
+              <tbody id="suppliers-body">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 3: PRODUCT COSTING                      -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-costing">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div>
+              <div class="sheet-header-title">SKU Landed Cost Calculator</div>
+              <div class="sheet-header-desc">Specify bills of materials and logistics for each flavor profile. Formula: Landed Cost = SUM(Product, Packaging, Freight, etc.).</div>
+            </div>
+            <button class="btn btn-primary" id="btn-add-sku">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Flavor SKU
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="sheet-grid" id="costing-table">
+              <thead>
+                <tr>
+                  <th>SKU Flavor Name</th>
+                  <th class="cell-right">Weight (g)</th>
+                  <th class="cell-right">Makhana Cost / Pack</th>
+                  <th class="cell-right">Pouch / Box Cost</th>
+                  <th class="cell-right">Label Cost</th>
+                  <th class="cell-right">Barcode Cost</th>
+                  <th class="cell-right">Freight / Pack</th>
+                  <th class="cell-right">Warehousing / Pack</th>
+                  <th class="cell-right">Misc Cost</th>
+                  <th class="cell-formula cell-right" style="background-color: #f1f5f9;">Landed Cost / Pack</th>
+                  <th class="cell-formula cell-right" style="background-color: #f1f5f9;">Landed Cost / KG</th>
+                </tr>
+              </thead>
+              <tbody id="costing-body">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 4: AMAZON PROFITABILITY                  -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-amazon">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">Amazon E-Commerce Profit Calculator</div>
+            <div class="sheet-header-desc">Evaluate commissions, fulfillment fees, return risk, and advertising spend for the active SKU.</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>SKU Landed Cost (Per Pack)</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem;" id="am-landed-cost">₹0.00</div>
+            </div>
+            <div class="form-group">
+              <label>Maximum Retail Price (MRP)</label>
+              <input type="number" class="form-input" id="am-input-mrp" value="250">
+            </div>
+            <div class="form-group">
+              <label>Amazon Listing Selling Price</label>
+              <input type="number" class="form-input" id="am-input-sp" value="199">
+            </div>
+            <div class="form-group">
+              <label>Amazon Referral Fee (%)</label>
+              <input type="number" class="form-input" id="am-input-referral" value="12">
+            </div>
+            <div class="form-group">
+              <label>Fulfillment Fee (Fixed Fee)</label>
+              <input type="number" class="form-input" id="am-input-fba" value="35">
+            </div>
+            <div class="form-group">
+              <label>Amazon Logistics Shipping Cost</label>
+              <input type="number" class="form-input" id="am-input-shipping" value="40">
+            </div>
+            <div class="form-group">
+              <label>Estimated Return Rate (%)</label>
+              <input type="number" class="form-input" id="am-input-return" value="8">
+            </div>
+            <div class="form-group">
+              <label>Monthly Advertising Budget (₹)</label>
+              <input type="number" class="form-input" id="am-input-ads" value="25000">
+            </div>
+            <div class="form-group">
+              <label>Target Monthly Sales Volume (Units)</label>
+              <input type="number" class="form-input" id="am-input-units" value="1000">
+            </div>
+            <div class="form-group">
+              <label>FBA Box & Packaging Prep Cost</label>
+              <input type="number" class="form-input" id="am-input-pkg" value="10">
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr class="row-header-group">
+                  <td colspan="4">Profitability Outputs & Breakeven Targets</td>
+                </tr>
+                <tr>
+                  <th class="cell-right">Gross Profit / Unit</th>
+                  <th class="cell-right">Net Profit / Unit</th>
+                  <th class="cell-right">Net Margin (%)</th>
+                  <th class="cell-right">Profit Per Net Order</th>
+                  <th class="cell-right">Break-even ROAS</th>
+                  <th class="cell-right">Max Allowed Ad Spend / Pack</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="am-out-gross-profit">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="am-out-net-profit">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="am-out-margin">0.0%</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="am-out-order-profit">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--accent);" id="am-out-roas">0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--danger);" id="am-out-max-ad">₹0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 5: QUICK COMMERCE ECONOMICS             -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-qcommerce">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">Quick Commerce Channels Side-by-Side</div>
+            <div class="sheet-header-desc">Evaluate and compare margins across Zepto, Blinkit, Instamart, and BigBasket. Highlight rules: Red (<10%), Yellow (10-20%), Green (>20%).</div>
+          </div>
+          <div class="table-responsive">
+            <table class="sheet-grid" id="qcommerce-table">
+              <thead>
+                <tr>
+                  <th>Input Parameters</th>
+                  <th class="cell-right">Zepto</th>
+                  <th class="cell-right">Blinkit</th>
+                  <th class="cell-right">Instamart</th>
+                  <th class="cell-right">BigBasket</th>
+                </tr>
+              </thead>
+              <tbody id="qcommerce-body">
+                <!-- Dynamically populated via script -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 6: RETAIL DISTRIBUTION MODEL            -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-retail">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">General Trade & Retail Distribution</div>
+            <div class="sheet-header-desc">Traditional multi-tiered supply chain calculations for distributor, retailer, sales force, and logistics costs.</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>SKU Landed Cost (Per Pack)</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem;" id="rt-landed-cost">₹0.00</div>
+            </div>
+            <div class="form-group">
+              <label>Maximum Retail Price (MRP)</label>
+              <input type="number" class="form-input" id="rt-input-mrp" value="250">
+            </div>
+            <div class="form-group">
+              <label>Distributor Margin (%)</label>
+              <input type="number" class="form-input" id="rt-input-dist-margin" value="12">
+            </div>
+            <div class="form-group">
+              <label>Retailer Margin (%)</label>
+              <input type="number" class="form-input" id="rt-input-ret-margin" value="20">
+            </div>
+            <div class="form-group">
+              <label>Promotional Scheme / Trade Discount (%)</label>
+              <input type="number" class="form-input" id="rt-input-scheme" value="5">
+            </div>
+            <div class="form-group">
+              <label>Sales Representative Commission / Cost per Pack</label>
+              <input type="number" class="form-input" id="rt-input-sales-cost" value="12">
+            </div>
+            <div class="form-group">
+              <label>Logistics & Outer Master-Carton Transport per Pack</label>
+              <input type="number" class="form-input" id="rt-input-freight" value="8">
+            </div>
+            <div class="form-group">
+              <label>Target Retail Orders (Monthly Packs)</label>
+              <input type="number" class="form-input" id="rt-input-volume" value="3000">
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr class="row-header-group">
+                  <td colspan="4">Retail Channel Realizations</td>
+                </tr>
+                <tr>
+                  <th class="cell-right">Distributor Buying Price (PTS)</th>
+                  <th class="cell-right">Company Realization per Pack</th>
+                  <th class="cell-right">Net Profit / Pack</th>
+                  <th class="cell-right">Brand Net Margin %</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="rt-out-pts">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="rt-out-realization">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--success);" id="rt-out-net-profit">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="rt-out-margin">0.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 7: INVENTORY PLANNER                    -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-inventory">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">SKU Inventory & Procurement Schedule</div>
+            <div class="sheet-header-desc">Manage warehouse replenishment parameters. Reorder alert is triggered if current stock level drops below Reorder Point.</div>
+          </div>
+          <div class="table-responsive">
+            <table class="sheet-grid" id="inventory-table">
+              <thead>
+                <tr>
+                  <th>SKU Flavor Name</th>
+                  <th class="cell-right">Monthly Forecast (Packs)</th>
+                  <th class="cell-right">Daily Sales Rate</th>
+                  <th class="cell-right">Safety Stock Days</th>
+                  <th class="cell-right">Supplier Lead Time (Days)</th>
+                  <th class="cell-right">Actual Warehouse Stock (Packs)</th>
+                  <th class="cell-formula cell-right" style="background-color: #f8fafc;">Safety Stock (Packs)</th>
+                  <th class="cell-formula cell-right" style="background-color: #f8fafc;">Reorder Point (Packs)</th>
+                  <th class="cell-formula cell-right" style="background-color: #f8fafc;">Order Size Requirement</th>
+                  <th class="cell-formula cell-right" style="background-color: #f8fafc;">Estimated Stock Value</th>
+                  <th class="cell-center">Warehouse Status</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 8: WORKING CAPITAL CALCULATOR           -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-capital">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">Working Capital Cycle Calculator</div>
+            <div class="sheet-header-desc">Determine cash conversion cycles, receivables, payables, and net operational funding requirements.</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Calculated Inventory Stock Asset Value</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem; color: var(--accent);" id="wc-inventory-value">₹0.00</div>
+            </div>
+            <div class="form-group">
+              <label>Monthly Raw Materials Procurement Value</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem;" id="wc-procurement-value">₹0.00</div>
+            </div>
+            <div class="form-group">
+              <label>Total Combined Monthly Brand Sales (₹)</label>
+              <input type="number" class="form-input" id="wc-input-sales" value="1500000">
+            </div>
+            <div class="form-group">
+              <label>Average Customer Credit Days (Receivables Outstanding)</label>
+              <input type="number" class="form-input" id="wc-input-receivable-days" value="45">
+            </div>
+            <div class="form-group">
+              <label>Average Supplier Credit Days (Payables Outstanding)</label>
+              <input type="number" class="form-input" id="wc-input-payable-days" value="30">
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr class="row-header-group">
+                  <td colspan="4">Working Capital Output metrics</td>
+                </tr>
+                <tr>
+                  <th class="cell-right">Account Receivables (Outstanding)</th>
+                  <th class="cell-right">Account Payables (Outstanding)</th>
+                  <th class="cell-right">Cash Reserve Buffer Needs (1 Month OPEX)</th>
+                  <th class="cell-right" style="background-color: #f1f5f9; color: var(--text-main);">Net Working Capital Needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="wc-out-receivables">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="wc-out-payables">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="wc-out-buffer">₹0.00</td>
+                  <td class="cell-formula-bold cell-right" style="font-size: 1.25rem; color: var(--danger); background-color: #f1f5f9;" id="wc-out-total-need">₹0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 9: BREAK-EVEN ANALYSIS                  -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-breakeven">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">Fixed vs. Variable Cost Break-even Analysis</div>
+            <div class="sheet-header-desc">Determine the critical revenue threshold required to achieve profitability. Adjust fixed operating costs.</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Average Product Margin (Calculated from Channels)</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem; color: var(--primary);" id="be-avg-margin">0.0%</div>
+            </div>
+            <div class="form-group">
+              <label>Monthly Founders & Team Salaries (₹)</label>
+              <input type="number" class="form-input" id="be-input-salaries" value="120000">
+            </div>
+            <div class="form-group">
+              <label>Monthly Office & Warehouse Rent (₹)</label>
+              <input type="number" class="form-input" id="be-input-rent" value="45000">
+            </div>
+            <div class="form-group">
+              <label>Monthly Accountant & Compliance Auditing (₹)</label>
+              <input type="number" class="form-input" id="be-input-compliance" value="15000">
+            </div>
+            <div class="form-group">
+              <label>Monthly Marketing, SEO & Offline Schemes (₹)</label>
+              <input type="number" class="form-input" id="be-input-marketing" value="80000">
+            </div>
+            <div class="form-group">
+              <label>Monthly Software Subscriptions & ERP Licenses (₹)</label>
+              <input type="number" class="form-input" id="be-input-software" value="10000">
+            </div>
+            <div class="form-group">
+              <label>Monthly Travel & Office Misc Cost (₹)</label>
+              <input type="number" class="form-input" id="be-input-misc" value="20000">
+            </div>
+            <div class="form-group">
+              <label>Average Landed Product Cost (Per Pack)</label>
+              <div class="cell-formula-bold" style="padding: 10px 0; font-size: 1.1rem;" id="be-landed-val">₹0.00</div>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr class="row-header-group">
+                  <td colspan="4">Break-even Calculation Results</td>
+                </tr>
+                <tr>
+                  <th class="cell-right">Total Monthly Fixed Costs</th>
+                  <th class="cell-right">Average Net Margin Contribution per Pack</th>
+                  <th class="cell-right">Break-even Units Needed (Monthly)</th>
+                  <th class="cell-right" style="background-color: #f1f5f9; color: var(--text-main);">Monthly Break-even Revenue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--danger);" id="be-out-fixed">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="be-out-contrib">₹0.00</td>
+                  <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="be-out-units">0 units</td>
+                  <td class="cell-formula-bold cell-right" style="font-size: 1.25rem; color: var(--accent); background-color: #f1f5f9;" id="be-out-revenue">₹0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 10: 3-YEAR FINANCIAL PROJECTION         -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-projections">
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">3-Year Monthly Growth & Projections Model</div>
+            <div class="sheet-header-desc">Simulate compound monthly sales growth and analyze revenue, gross profit, and cash flow.</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Year 1 Starting Monthly Revenue (Month 1)</label>
+              <input type="number" class="form-input" id="pr-input-start-rev" value="1000000">
+            </div>
+            <div class="form-group">
+              <label>Year 1 Monthly Revenue Growth Rate (%)</label>
+              <input type="number" class="form-input" id="pr-input-growth-y1" value="5">
+            </div>
+            <div class="form-group">
+              <label>Year 2 Monthly Revenue Growth Rate (%)</label>
+              <input type="number" class="form-input" id="pr-input-growth-y2" value="4">
+            </div>
+            <div class="form-group">
+              <label>Year 3 Monthly Revenue Growth Rate (%)</label>
+              <input type="number" class="form-input" id="pr-input-growth-y3" value="3">
+            </div>
+            <div class="form-group">
+              <label>Assumed Average Brand Gross Margin (%)</label>
+              <input type="number" class="form-input" id="pr-input-gross-margin" value="45">
+            </div>
+            <div class="form-group">
+              <label>Assumed Average Brand Net Margin (%)</label>
+              <input type="number" class="form-input" id="pr-input-net-margin" value="15">
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr class="row-header-group">
+                  <td colspan="5">3-Year Consolidated Summary</td>
+                </tr>
+                <tr>
+                  <th>Financial Year</th>
+                  <th class="cell-right">Annual Revenue</th>
+                  <th class="cell-right">Annual Gross Profit</th>
+                  <th class="cell-right">Annual Net Profit</th>
+                  <th class="cell-right">Avg Monthly Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="projections-summary-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+          <div style="padding: 20px 24px; font-weight: 600; border-top: 1px solid var(--border);">Detailed Monthly Forecast Grid (First 12 Months)</div>
+          <div class="table-responsive">
+            <table class="sheet-grid" id="projections-monthly-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="cell-right">Revenue</th>
+                  <th class="cell-right">Gross Profit (GP)</th>
+                  <th class="cell-right">Net Profit (NP)</th>
+                  <th class="cell-right">Inventory Needs (Units)</th>
+                  <th class="cell-right">Cash Flow (Operational)</th>
+                </tr>
+              </thead>
+              <tbody id="projections-monthly-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 11: ₹2 CRORE PROFIT GOAL TRACKER        -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-tracker">
+        <div class="goal-tracker-container">
+          <div class="goal-card-ring">
+            <div class="kpi-label">₹2 Crore Goal Achievement</div>
+            
+            <svg class="circular-progress-svg">
+              <defs>
+                <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90" />
+              <circle class="progress-ring-circle" id="goal-progress-ring" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="goal-percent-text" id="goal-out-percent">0%</div>
+
+            <div class="insight-text" style="font-weight: 500;" id="goal-out-summary-text">
+              Calibrating scale...
+            </div>
+          </div>
+
+          <div class="sheet-card" style="margin-bottom: 0;">
+            <div class="sheet-header-bar">
+              <div class="sheet-header-title">₹2,00,00,000 Net Profit Target Parameters</div>
+            </div>
+            <div class="form-grid" style="padding-bottom: 12px;">
+              <div class="form-group">
+                <label>Average Selling Price per Pack (₹)</label>
+                <input type="number" class="form-input" id="tr-input-asp" value="199">
+              </div>
+              <div class="form-group">
+                <label>Average Net Profit Margin Per Pack (%)</label>
+                <input type="number" class="form-input" id="tr-input-margin" value="15">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="sheet-grid">
+                <thead>
+                  <tr class="row-header-group">
+                    <td colspan="2">Calculated Requirements</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Average Profit Per Pack (Calculated)</td>
+                    <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--primary);" id="tr-out-profit-pack">₹0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Total Packs Required (Volume)</td>
+                    <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="tr-out-total-packs">0 packs</td>
+                  </tr>
+                  <tr>
+                    <td>Total Cumulative Revenue Required</td>
+                    <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="tr-out-total-revenue">₹0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Monthly Packs Required (Assuming 3-Yr Timeline)</td>
+                    <td class="cell-formula cell-right" style="font-size: 1.1rem;" id="tr-out-monthly-packs">0 packs/mo</td>
+                  </tr>
+                  <tr>
+                    <td>Monthly Revenue Target (3-Yr Timeline)</td>
+                    <td class="cell-formula cell-right" style="font-size: 1.1rem; color: var(--accent);" id="tr-out-monthly-revenue">₹0.00/mo</td>
+                  </tr>
+                  <tr class="row-total">
+                    <td>Annual Revenue Target (3-Yr Timeline)</td>
+                    <td class="cell-right" style="font-size: 1.2rem; color: var(--text-main);" id="tr-out-annual-revenue">₹0.00/yr</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SHEET 12: DECISION DASHBOARD                  -->
+      <!-- ============================================= -->
+      <div class="sheet" id="sheet-decision">
+        
+        <!-- Decision Dashboard Insights Section -->
+        <div class="decision-insights">
+          <div class="insight-card">
+            <div class="insight-card-header">
+              <!-- ShieldCheck Icon -->
+              <svg class="insight-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div class="insight-card-title">Business Profitability Status</div>
+            </div>
+            <div class="insight-text" id="dec-status-text">
+              Analyzing current costing models and overhead structure...
+            </div>
+            <div class="highlight-metric" id="dec-status-metric">Profit Margin: 0%</div>
+          </div>
+
+          <div class="insight-card accent">
+            <div class="insight-card-header">
+              <!-- Zap Icon -->
+              <svg class="insight-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <div class="insight-card-title">Top Channel Recommendation</div>
+            </div>
+            <div class="insight-text" id="dec-channel-text">
+              Finding channel with the maximum net margin percentage...
+            </div>
+            <div class="highlight-metric" id="dec-channel-metric">Best Channel: N/A</div>
+          </div>
+
+          <div class="insight-card warning">
+            <div class="insight-card-header">
+              <!-- Users Icon -->
+              <svg class="insight-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div class="insight-card-title">Top Supplier Recommendation</div>
+            </div>
+            <div class="insight-text" id="dec-supplier-text">
+              Evaluating compliance, quality ratings, costs, and MOQ.
+            </div>
+            <div class="highlight-metric" id="dec-supplier-metric">Best Supplier: N/A</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Channel Profit Margin Comparison (%)</div>
+            <div class="chart-wrapper">
+              <canvas id="decisionChannelChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Inventory vs Working Capital Requirement (INR)</div>
+            <div class="chart-wrapper">
+              <canvas id="decisionCapitalChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-card">
+          <div class="sheet-header-bar">
+            <div class="sheet-header-title">Executive Action Summary & Recommendations</div>
+          </div>
+          <div class="table-responsive">
+            <table class="sheet-grid">
+              <thead>
+                <tr>
+                  <th>Business Core Question</th>
+                  <th>Strategic Answer / Recommendation</th>
+                  <th class="cell-right">Critical Associated Value</th>
+                  <th class="cell-center">Status Flag</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">1. Is the business profitable?</td>
+                  <td id="dec-q1-ans">Evaluating product landed cost vs ASP...</td>
+                  <td class="cell-right cell-formula" id="dec-q1-val">₹0.00 (Net Profit/mo)</td>
+                  <td class="cell-center" id="dec-q1-flag"><span class="badge badge-warning">Checking</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">2. Which channel is most profitable?</td>
+                  <td id="dec-q2-ans">Comparing FBA, Q-commerce, General Trade...</td>
+                  <td class="cell-right cell-formula" id="dec-q2-val">0.0% Net Margin</td>
+                  <td class="cell-center" id="dec-q2-flag"><span class="badge badge-warning">Checking</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">3. Which supplier is best?</td>
+                  <td id="dec-q3-ans">Evaluating overall supplier compliance scores...</td>
+                  <td class="cell-right cell-formula" id="dec-q3-val">Score: 0 / 100</td>
+                  <td class="cell-center" id="dec-q3-flag"><span class="badge badge-warning">Checking</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">4. What inventory is needed?</td>
+                  <td id="dec-q4-ans">Estimating required safety stock and cycle counts...</td>
+                  <td class="cell-right cell-formula" id="dec-q4-val">0 packs</td>
+                  <td class="cell-center" id="dec-q4-flag"><span class="badge badge-warning">Checking</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">5. What working capital is needed?</td>
+                  <td id="dec-q5-ans">Calculating Receivables + Buffer minus Payables...</td>
+                  <td class="cell-right cell-formula-bold" style="color: var(--danger);" id="dec-q5-val">₹0.00</td>
+                  <td class="cell-center" id="dec-q5-flag"><span class="badge badge-warning">Checking</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">6. What sales are required to hit ₹2Cr?</td>
+                  <td id="dec-q6-ans">Running target volumes based on average margins...</td>
+                  <td class="cell-right cell-formula" id="dec-q6-val">₹0.00 / yr</td>
+                  <td class="cell-center" id="dec-q6-flag"><span class="badge badge-success">Target Set</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
