@@ -517,7 +517,9 @@ function initSupplierSheetEvents() {
 // --- SHEET 3: PRODUCT COSTING ENGINE ---
 function getLandedCostForSku(sku) {
   const primarySupplier = state.suppliers[state.activeSupplierIndex];
-  const makhanaCostPerPack = (primarySupplier.costPerKg * sku.weight) / 1000;
+  const makhanaCostPerPack = sku.isManualCost 
+    ? (sku.makhanaCostPack || 0) 
+    : ((primarySupplier.costPerKg * sku.weight) / 1000);
   
   // Landed Cost = Makhana raw cost per pack + pouch/packaging + labels + barcode + freight + warehousing + misc
   return makhanaCostPerPack + sku.packagingCost + sku.labelCost + sku.barcodeCost + sku.freightCost + sku.warehousingCost + sku.miscCost;
@@ -530,7 +532,9 @@ function calculateProductCosting() {
   const primarySupplier = state.suppliers[state.activeSupplierIndex];
   
   state.skus.forEach((sku, idx) => {
-    const makhanaCostPack = (primarySupplier.costPerKg * sku.weight) / 1000;
+    if (!sku.isManualCost) {
+      sku.makhanaCostPack = (primarySupplier.costPerKg * sku.weight) / 1000;
+    }
     const landedPack = getLandedCostForSku(sku);
     const landedKg = landedPack * (1000 / sku.weight);
     
@@ -546,7 +550,9 @@ function calculateProductCosting() {
       <td class="cell-right">
         <input type="number" class="cell-input number cell-right" value="${sku.weight}" data-idx="${idx}" data-field="weight">
       </td>
-      <td class="cell-formula cell-right">${formatINR(makhanaCostPack)}</td>
+      <td class="cell-right">
+        <input type="number" class="cell-input number cell-right" step="0.1" value="${sku.makhanaCostPack}" data-idx="${idx}" data-field="makhanaCostPack">
+      </td>
       <td class="cell-right">
         <input type="number" class="cell-input number cell-right" step="0.1" value="${sku.packagingCost}" data-idx="${idx}" data-field="packagingCost">
       </td>
@@ -582,8 +588,15 @@ function initSkuSheetEvents() {
     
     let val = e.target.value;
     
-    if (['weight', 'packagingCost', 'labelCost', 'barcodeCost', 'freightCost', 'warehousingCost', 'miscCost'].includes(field)) {
+    if (['weight', 'makhanaCostPack', 'packagingCost', 'labelCost', 'barcodeCost', 'freightCost', 'warehousingCost', 'miscCost'].includes(field)) {
       state.skus[idx][field] = parseFloat(val) || 0;
+      if (field === 'makhanaCostPack') {
+        if (val === '' || parseFloat(val) === 0) {
+          state.skus[idx].isManualCost = false;
+        } else {
+          state.skus[idx].isManualCost = true;
+        }
+      }
     } else {
       state.skus[idx][field] = val;
     }
